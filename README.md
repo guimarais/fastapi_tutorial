@@ -50,6 +50,13 @@ uv run uvicorn main:app --reload
 
 The `--reload` flag makes the server restart after code changes, which is useful during development.
 
-The application will be available at `http://127.0.0.1:8000/`.
+The application will be available at [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
+## Exploring Your API
 
+FastAPI automatically generates interactive API documentation:
+
+Swagger UI: Visit http://127.0.0.1:8000/docs
+ReDoc: Visit http://127.0.0.1:8000/redoc
+
+These interfaces let you test your endpoints directly in the browser!
