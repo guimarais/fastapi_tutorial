@@ -1,62 +1,87 @@
-# Small tutorial for FastAPI
+# FastAPI Tutorial - From Zero to Hero
 
-## What is FastAPI?
+A progressive tutorial for learning FastAPI, where each example builds upon the previous one.
 
-FastAPI is a modern, fast (high-performance) web framework for building APIs with Python 3.7+ based on standard Python type hints. It's designed to be easy to use, fast to code, and production-ready.
+## Prerequisites
 
-## Installation
+- Python 3.8 or higher
+- Basic understanding of Python
+- Familiarity with REST APIs (helpful but not required)
 
-First, install FastAPI and an ASGI(Asynchronous Server Gateway Interface) server, in this case, Uvicorn:
+## Setup
 
-Using pip:
-```bash
-pip install fastapi uvicorn
-```
+This project uses `uv` as the package manager.
 
-Or using uv:
-```bash
-uv add fastapi uvicorn
-```
-
-## Creating a Simple API
-
-Create a new Python file, e.g., `main.py`, and add the following code:
-
-```python
-from fastapi import FastAPI
-
-app = FastAPI()
-
-@app.get("/")
-def read_root():
-    return {"message": "Hello, World!"}
-```
-
-This code creates a simple FastAPI application with a single endpoint that returns a JSON response.
-
-## Running the Application
-
-To run the FastAPI application, use Uvicorn. Open your terminal and run the following command:
+### Install uv
 
 ```bash
-uvicorn main:app --reload
+# macOS/Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-or, if you are using uv:
+### Initialize the Project
 
 ```bash
-uv run uvicorn main:app --reload
+# Create a new directory
+mkdir fastapi-tutorial
+cd fastapi-tutorial
+
+# Initialize with uv
+uv init
+
+# Add FastAPI and uvicorn
+uv add fastapi uvicorn[standard]
 ```
 
-The `--reload` flag makes the server restart after code changes, which is useful during development.
+### Run Examples
 
-The application will be available at [http://127.0.0.1:8000](http://127.0.0.1:8000).
+Each example can be run with:
 
-## Exploring Your API
+```bash
+uv run uvicorn example_XX:app --reload
+```
+
+Then visit `http://localhost:8000` in your browser.
+
+## Tutorial Structure
+
+### Part 1: Basics
+- **Example 01**: Hello World - Your first FastAPI application
+- **Example 02**: Path Parameters - Dynamic routes
+- **Example 03**: Query Parameters - URL parameters
+
+### Part 2: Request Handling
+- **Example 04**: Request Body - Handling POST requests with Pydantic
+- **Example 05**: Response Models - Structured responses
+- **Example 06**: Status Codes - HTTP status codes
+
+### Part 3: Advanced Features
+- **Example 07**: Path Operations - Multiple HTTP methods
+- **Example 08**: Dependencies - Dependency injection
+- **Example 09**: Error Handling - Custom exception handlers
+
+### Part 4: Real-World Application
+- **Example 10**: Complete CRUD API - A todo list application
+
+## Learning Path
+
+Follow the examples in order. Each example includes:
+- Python code file (`example_XX.py`)
+- Explanation document (`example_XX.md`)
+- Key concepts demonstrated
+- What's new compared to the previous example
+
+## Documentation
 
 FastAPI automatically generates interactive API documentation:
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
 
-Swagger UI: Visit http://127.0.0.1:8000/docs
-ReDoc: Visit http://127.0.0.1:8000/redoc
+## Resources
 
-These interfaces let you test your endpoints directly in the browser!
+- [FastAPI Official Documentation](https://fastapi.tiangolo.com/)
+- [Pydantic Documentation](https://docs.pydantic.dev/)
+- [Python Type Hints](https://docs.python.org/3/library/typing.html)
