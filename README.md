@@ -4,7 +4,7 @@ A progressive tutorial for learning FastAPI, where each example builds upon the 
 
 ## Prerequisites
 
-- Python 3.8 or higher
+- Python 3.11 or higher
 - Basic understanding of Python
 - Familiarity with REST APIs (helpful but not required)
 
